@@ -4,6 +4,7 @@
 #   include(cmake/MesaBO2Switch.cmake)
 #   target_link_libraries(game PRIVATE MesaBO2::Vulkan)
 #
+# MesaBO2::Runtime = MesaBO2::Vulkan + mesabo2_init/begin/end_frame, penghitung FPS, cache pipeline, penjaga shader (src/mesabo2.cpp, src/guard.cpp).
 # Menyediakan: header Vulkan SDK, libvulkan.a statis (NVK), zstd, rantai tautan berulang, stub libelf,
 # dan -Wl,-u,vkGetInstanceProcAddr agar entrypoint publik ikut tertaut. Belum diuji lintas port.
 if(TARGET MesaBO2::Vulkan)
@@ -29,7 +30,7 @@ get_filename_component(_mesabo2_root "${CMAKE_CURRENT_LIST_DIR}/.." ABSOLUTE)
 enable_language(C)
 add_library(mesabo2_vulkan INTERFACE)
 add_library(MesaBO2::Vulkan ALIAS mesabo2_vulkan)
-target_sources(mesabo2_vulkan INTERFACE "${_mesabo2_root}/src/elf_stubs.c" "${_mesabo2_root}/src/mesabo2.c")
+target_sources(mesabo2_vulkan INTERFACE "${_mesabo2_root}/src/elf_stubs.c")
 target_include_directories(mesabo2_vulkan INTERFACE "${MESA_SDK}/include" "${_mesabo2_root}/include")
 set(_chain
     "${MESA_SDK}/lib/libvulkan.a" "${DEVKITPRO}/portlibs/switch/lib/libexpat.a"
@@ -38,3 +39,11 @@ set(_chain
 target_link_libraries(mesabo2_vulkan INTERFACE ${_chain} ${_chain} stdc++ m)
 target_link_options(mesabo2_vulkan INTERFACE -pthread -Wl,-z,notext -Wl,-u,vkGetInstanceProcAddr)
 target_compile_definitions(mesabo2_vulkan INTERFACE VK_NO_PROTOTYPES)
+
+# Runtime siap pakai (jendela, swapchain, frame, FPS, cache pipeline, penjaga shader).
+add_library(mesabo2_runtime STATIC "${_mesabo2_root}/src/mesabo2.cpp" "${_mesabo2_root}/src/guard.cpp")
+add_library(MesaBO2::Runtime ALIAS mesabo2_runtime)
+target_compile_features(mesabo2_runtime PUBLIC cxx_std_17)
+target_include_directories(mesabo2_runtime PUBLIC "${MESA_SDK}/include" "${_mesabo2_root}/include" "$ENV{DEVKITPRO}/libnx/include")
+target_compile_definitions(mesabo2_runtime PUBLIC VK_NO_PROTOTYPES)
+target_link_libraries(mesabo2_runtime PUBLIC MesaBO2::Vulkan)

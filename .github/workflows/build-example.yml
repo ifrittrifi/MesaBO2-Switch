@@ -17,17 +17,19 @@ jobs:
           out=$(sh tools/fetch-sdk.sh "$RUNNER_TEMP/sdk")
           echo "$out"
           echo "$out" | tail -n1 >> "$GITHUB_ENV"
-      - name: Bangun probe (devkitA64)
+      - name: Bangun probe dan demo (devkitA64)
         run: |
           docker run --rm -e MESA_SDK=/mesa-sdk -v "$MESA_SDK:/mesa-sdk:ro" -v "$GITHUB_WORKSPACE:/src" -v "$RUNNER_TEMP/out:/out" \
             devkitpro/devkita64:latest sh -euc '
               dkp-pacman -S --needed --noconfirm switch-cmake switch-zlib switch-libexpat >/dev/null
               export DEVKITPRO=/opt/devkitpro
-              cmake -S /src/examples/vulkan_probe -B /out -DCMAKE_TOOLCHAIN_FILE=$DEVKITPRO/cmake/Switch.cmake -DMESA_SDK=/mesa-sdk
-              cmake --build /out -j"$(nproc)"'
+              for ex in vulkan_probe demo; do
+                cmake -S /src/examples/$ex -B /out/$ex -DCMAKE_TOOLCHAIN_FILE=$DEVKITPRO/cmake/Switch.cmake -DMESA_SDK=/mesa-sdk
+                cmake --build /out/$ex -j"$(nproc)"
+              done'
       - uses: actions/upload-artifact@v4
         if: always()
         with:
-          name: vulkan_probe
-          path: ${{ runner.temp }}/out/*.nro
+          name: nro
+          path: ${{ runner.temp }}/out/*/*.nro
           if-no-files-found: warn

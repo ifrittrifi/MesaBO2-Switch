@@ -35,3 +35,10 @@ Opsi tambahan dari patch BO2 (aktif bawaan; untuk mematikan isi `false`): `NVK_S
 
 Pada pemakaian Senran-Switch, `u32 __nx_applet_type = AppletType_Application;` di berkas utama dipakai agar memori aplikasi penuh (nxvk).
 Untuk SDK ini belum dibandingkan terpisah.
+
+## Memakai runtime di port yang sudah punya renderer sendiri (Senran-Switch, Pes2017-Switch)
+
+Port dengan renderer Vulkan sendiri (mis. Vita3K) cukup memakai `MesaBO2::Vulkan` + `mesabo2_GetInstanceProcAddr`, dan menaruh
+`mesabo2_guard_*` di sekitar pembuatan pipeline. `mesabo2_init` ditujukan untuk port baru yang belum punya swapchain; ia memakai
+`VK_NN_vi_surface` dan satu antrean grafis+present, sehingga tidak otomatis cocok dengan renderer yang mengatur swapchain sendiri.
+Catatan: overlay FPS memakai `vkCmdCopyBufferToImage` (butuh `TRANSFER_DST`), tidak memakai render pass.

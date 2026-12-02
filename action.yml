@@ -1,0 +1,15 @@
+name: MesaBO2-Switch SDK
+description: Unduh SDK Mesa BO2 (dipin SHA-256) dan ekspor MESA_SDK untuk langkah berikutnya
+inputs:
+  dest:
+    description: Folder tujuan
+    default: ${{ runner.temp }}/mesabo2-sdk
+runs:
+  using: composite
+  steps:
+    - shell: sh
+      run: |
+        set -eu
+        out=$(sh "${{ github.action_path }}/tools/fetch-sdk.sh" "${{ inputs.dest }}")
+        echo "$out"
+        echo "$out" | tail -n1 >> "$GITHUB_ENV"
