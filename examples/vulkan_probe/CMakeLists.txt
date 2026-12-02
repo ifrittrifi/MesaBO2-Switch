@@ -1,0 +1,11 @@
+cmake_minimum_required(VERSION 3.20)
+# Toolchain devkitA64: -DCMAKE_TOOLCHAIN_FILE=$DEVKITPRO/cmake/Switch.cmake -DMESA_SDK=<portlibs>
+project(mesabo2_vulkan_probe C CXX)
+include(${CMAKE_CURRENT_LIST_DIR}/../../cmake/MesaBO2Switch.cmake)
+add_executable(vulkan_probe main.cpp)
+target_link_libraries(vulkan_probe PRIVATE MesaBO2::Vulkan)
+target_include_directories(vulkan_probe PRIVATE $ENV{DEVKITPRO}/libnx/include)
+if(COMMAND nx_generate_nacp)
+    nx_generate_nacp(vulkan_probe.nacp NAME "MesaBO2 Vulkan Probe" AUTHOR "MesaBO2-Switch" VERSION "0.1")
+    nx_create_nro(vulkan_probe NACP vulkan_probe.nacp)
+endif()
