@@ -1,4 +1,5 @@
-sdk/
+sdk/*
+!sdk/*.part*
 *.zip
 *.nro
 build/
