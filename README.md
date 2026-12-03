@@ -1,7 +1,7 @@
 # MesaBO2-Switch
 
 Paket integrasi untuk memakai **driver Vulkan NVK statis (Mesa Horizon SDK)** di port game Nintendo Switch (devkitA64/libnx).
-Repo ini **tidak menyimpan arsip biner**: SDK diunduh dari rilis BO2 yang dipin dengan SHA-256, lalu dipakai lewat modul CMake,
+Repo ini **menyimpan salinan SDK** (`sdk/`, zip rilis BO2 1.1.0 dipecah dua karena batas 100 MB GitHub, dicek SHA-256) supaya build tidak bergantung pada akun lain, lalu dipakai lewat modul CMake,
 stub, dan penolong kecil di sini.
 
 > Status: **belum dikompilasi dan belum diuji sebagai repo mandiri; runtime (`mesabo2.cpp`, `guard.cpp`) baru ditulis dan belum pernah dijalankan di konsol.** Bahan-bahannya berasal dari integrasi yang dipakai di

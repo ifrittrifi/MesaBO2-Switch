@@ -1,7 +1,7 @@
 # Sumber dan lisensi
 
 Repo ini hanya berisi skrip, modul CMake, header kecil, stub, dan contoh (lihat `LICENSE`, MIT).
-SDK **tidak** disertakan; `tools/fetch-sdk.sh` mengunduhnya dari:
+Salinan SDK ada di `sdk/` (dua bagian zip; `tools/fetch-sdk.sh` menyusunnya). Sumber aslinya:
 
 - Rilis `Release-1.1.0` repo `AlvaroEPena/bo2-360-nx` (aset `bo2-360-nx-release-1.1.0-switch+windows-build-kit.zip`,
   SHA-256 `5c973a38b0921650ebfddf47fd9064f46f5aefa60d019a84371cfb0af328a26f`). Repo BO2 berlisensi GPL-3.0.
